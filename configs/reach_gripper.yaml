@@ -1,0 +1,42 @@
+# Lite6 reaching task with gripper -- RSL-RL PPO training config
+
+env:
+  num_envs: 4096
+  num_actions: 6
+  episode_length_s: 10.0
+  ctrl_dt: 0.02
+  action_scale: 0.1
+  with_gripper: true
+  reset_noise_scale: 0.01
+
+reward:
+  reach_target: 1.0
+  action_penalty: -0.01
+  velocity_penalty: -0.005
+
+train:
+  # PPO algorithm
+  learning_rate: 0.0003
+  gamma: 0.99
+  lam: 0.95
+  clip_param: 0.2
+  desired_kl: 0.01
+  entropy_coef: 0.01
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  max_grad_norm: 1.0
+  value_loss_coef: 1.0
+  schedule: adaptive
+
+  # Actor network
+  actor_hidden_dims: [256, 256, 128]
+  actor_activation: elu
+  init_std: 1.0
+
+  # Critic network
+  critic_hidden_dims: [256, 256, 128]
+  critic_activation: elu
+
+  # Rollout / logging
+  num_steps_per_env: 24
+  save_interval: 100

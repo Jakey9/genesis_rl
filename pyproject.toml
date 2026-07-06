@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genesis-rl"
+version = "0.1.0"
+description = "RL environments and training for Lite6 in Genesis World"
+requires-python = ">=3.9"
+dependencies = [
+    "genesis-world",
+    "genesis-lite6",
+    "numpy",
+    "torch",
+    "tensordict",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+rsl = ["rsl-rl-lib>=5.0.0"]
+lerobot = ["lerobot"]
+all = ["rsl-rl-lib>=5.0.0", "lerobot", "tensorboard"]
+
+[tool.setuptools.packages.find]
+include = ["genesis_rl*"]
